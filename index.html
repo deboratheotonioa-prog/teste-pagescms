@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do painel</title>
+<style>
+body{margin:0;background:#111;color:#f2efe9;font:18px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:48px 24px}
+h1{font-size:2.6rem;margin:0 0 8px}
+section{margin-top:40px;border-top:1px solid #333;padding-top:20px}
+audio{width:100%}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="nome"></h1>
+  <p id="frase"></p>
+  <section><h2 id="faixaTitulo"></h2><audio id="audio" controls hidden></audio><p id="semAudio">Nenhuma faixa enviada ainda.</p></section>
+  <section id="novidades" hidden><h2>Novidades</h2><p id="novidade"></p></section>
+</main>
+<script>
+fetch('content/site.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  for (const id of ['nome','frase','faixaTitulo','novidade'])
+    document.getElementById(id).textContent = d[id] || '';
+  if (d.faixaArquivo) {
+    const a = document.getElementById('audio');
+    a.src = encodeURI(d.faixaArquivo); a.hidden = false;
+    document.getElementById('semAudio').hidden = true;
+  }
+  document.getElementById('novidades').hidden = !d.mostrarNovidades;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+media:
+  input: media
+  output: media
+  categories: [audio, image]
+
+content:
+  - name: site
+    label: Meu site
+    type: file
+    path: content/site.json
+    fields:
+      - { name: nome, label: Nome do produtor, type: string }
+      - { name: frase, label: Frase de abertura, type: text }
+      - { name: faixaTitulo, label: Título da faixa principal, type: string }
+      - { name: faixaArquivo, label: Arquivo da faixa (MP3), type: file }
+      - { name: mostrarNovidades, label: Mostrar novidades, type: boolean }
+      - { name: novidade, label: Texto da novidade, type: text }
